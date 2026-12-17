@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fde8f1">
 <title>ヴァイオリン練習</title>
-<meta name="claude:search" content="ヴァイオリン用のチューナーとスケール練習ツール。マイクで音を拾い、いま鳴っている音名と、高すぎるか低すぎるかを泡のような針と色で表示する。基準ピッチ（440〜444Hz）、テンポ・拍子・音符の長さを決めるとメトロノームが鳴り、スケールの1音ずつの音程を採点する。パステルの泡が浮かぶ、iPhone純正アプリ風の見た目。">
+<meta name="claude:search" content="ヴァイオリン用のチューナーとスケール練習ツール。マイクで音を拾い、いま鳴っている音名と、高すぎるか低すぎるかを泡のような針と色で表示する。マイク感度と表示キープ時間を調整でき、基準ピッチ（440〜444Hz）、テンポ・拍子・音符の長さを決めるとメトロノームが鳴り、スケールの1音ずつの音程を採点する。パステルの泡が浮かぶ、iPhone純正アプリ風の見た目。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -49,7 +49,7 @@ button:active{transform:scale(.94)}
 <style>
 header{padding-top:max(18px,env(safe-area-inset-top))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 4px 14px}
-.top h1{margin:0;font-size:34px;line-height:1.05;font-weight:900;letter-spacing:-.01em}
+.top h1{margin:0;font-size:clamp(26px,8vw,34px);line-height:1.05;font-weight:900;white-space:nowrap}
 .top p{margin:2px 0 0;color:var(--mute);font-size:14px;font-weight:700}
 #mic{width:60px;height:60px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;position:relative;
 background:linear-gradient(145deg,#ff8dbb,var(--lav));box-shadow:0 8px 20px rgba(155,123,255,.45),inset 0 2px 0 rgba(255,255,255,.5)}
@@ -65,7 +65,7 @@ background:linear-gradient(145deg,#ff8dbb,var(--lav));box-shadow:0 8px 20px rgba
 </style>
 <header class="wrap">
   <div class="top">
-    <div><h1>ヴァイオリン練習</h1><p id="sub1">チューナーとスケール練習</p></div>
+    <div><h1>ヴァイオリン練習</h1><p>チューナーとスケール練習</p></div>
     <button id="mic" aria-label="マイクをON/OFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
   </div>
   <div class="seg" id="seg" role="tablist" data-s="T"><span class="thumb"></span>
@@ -77,7 +77,8 @@ background:linear-gradient(145deg,#ff8dbb,var(--lav));box-shadow:0 8px 20px rgba
 <style>
 #meter{--c:var(--mute);margin-top:16px;padding:20px 20px 16px;position:relative;overflow:hidden}
 #meter::before{content:"";position:absolute;inset:-40%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.18;transition:background .25s;pointer-events:none}
-.mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
+#meter.held .mrow,#meter.held #needle{opacity:.55}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;transition:opacity .2s}
 #note{font-size:84px;font-weight:900;line-height:.95;letter-spacing:-.03em}
 #note small{display:block;font-size:20px;font-weight:700;color:var(--mute);letter-spacing:0;margin-top:6px}
 #verdict{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--c);color:#fff;font-weight:900;font-size:19px;line-height:1.2;text-align:center;transition:background .25s;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 45%,transparent)}
@@ -107,9 +108,9 @@ background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,
 <style>
 .list{overflow:hidden;padding:0}
 .li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:6px 18px;position:relative}
-.li+.li::before{content:"";position:absolute;top:0;left:18px;right:0;height:1px;background:var(--sep)}
+.li+.li::before,.li+.lvl::before,.lvl+.li::before{content:"";position:absolute;top:0;left:18px;right:0;height:1px;background:var(--sep)}
 .li>span{font-weight:700}
-.li select{appearance:none;-webkit-appearance:none;border:0;background:none;color:var(--mute);text-align:end;font-weight:700;min-height:44px;padding-inline-end:18px;cursor:pointer;
+.li select{appearance:none;-webkit-appearance:none;border:0;background:none;text-align:end;font-weight:700;min-height:44px;padding-inline-end:18px;cursor:pointer;
 background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:5px 5px;background-position:right 6px center,right 1px center;background-repeat:no-repeat;color:var(--lav)}
 .step{display:flex;align-items:center;border-radius:12px;background:var(--fill)}
 .step button{width:44px;font-size:22px;font-weight:700;color:var(--lav)}
@@ -121,6 +122,18 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 .sw{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:999px;background:var(--fill);position:relative;cursor:pointer;flex:none;transition:background .25s;margin:0}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
 .sw:checked{background:var(--ok)}.sw:checked::after{transform:translateX(20px)}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:999px;background:linear-gradient(90deg,#ff8dbb,var(--lav));outline-offset:8px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.lvl{padding:12px 18px 14px;position:relative}
+.lvl .hd{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.lvl .hd b{color:var(--lav);font-variant-numeric:tabular-nums}
+.lvl .srow{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:var(--mute);font-weight:700}
+.lbar{position:relative;height:14px;border-radius:999px;background:var(--fill);margin-top:12px;overflow:hidden}
+#lfill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:var(--mute);transition:width .06s linear,background .15s}
+#lfill.on{background:linear-gradient(90deg,#5fe3a6,var(--ok))}
+#lthr{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--hi)}
+.lnote{font-size:12px;color:var(--mute);font-weight:700;margin:6px 0 0}
 .panel[hidden]{display:none}
 </style>
 <p class="cap">基準ピッチ</p>
@@ -131,6 +144,17 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
   <div class="chips" id="apre"></div>
 </section>
 
+<p class="cap">マイク</p>
+<section class="card list">
+  <div class="lvl">
+    <div class="hd"><span>感度</span><b id="sensv">6</b></div>
+    <div class="srow"><span>にぶい</span><input id="sens" type="range" min="1" max="10" step="1" value="6" aria-label="マイク感度"><span>敏感</span></div>
+    <div class="lbar" aria-hidden="true"><div id="lfill"></div><div id="lthr"></div></div>
+    <p class="lnote" id="lnote">バーが赤い線を超えると音を拾います。小さい音で途切れるなら感度を上げて</p>
+  </div>
+  <label class="li"><span>音が消えても表示を保つ</span><select id="hold"><option value="0">しない</option><option value="0.4">0.4秒</option><option value="0.8" selected>0.8秒</option><option value="1.5">1.5秒</option><option value="3">3秒</option></select></label>
+</section>
+
 <style>
 .strings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:18px}
 .strings button{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-size:28px;font-weight:900;
@@ -138,8 +162,8 @@ background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,
 .strings button span{font-size:12px;font-weight:700;margin-top:4px;opacity:.75}
 .strings button.near{transform:scale(1.08)}
 .strings button.act{outline:4px solid var(--lav);outline-offset:3px}
-.refrow{display:flex;align-items:center;gap:12px;padding:0 18px 18px}.refrow .pill{white-space:nowrap;flex:none}
-.pill{min-height:48px;padding:0 20px;border-radius:999px;font-weight:900;background:var(--fill);color:var(--lav)}
+.refrow{display:flex;align-items:center;gap:12px;padding:0 18px 18px}
+.pill{min-height:48px;padding:0 20px;border-radius:999px;font-weight:900;background:var(--fill);color:var(--lav);white-space:nowrap;flex:none}
 .hint{color:var(--mute);font-size:13px;font-weight:700;margin:0}
 </style>
 <section class="panel" id="pT">
@@ -156,9 +180,6 @@ background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,
 .tempo .big small{font-size:16px;color:var(--mute);font-weight:700;margin-left:4px}
 .trow{display:flex;align-items:center;gap:10px;margin-top:10px}
 .trow button{width:44px;height:44px;border-radius:50%;background:var(--fill);font-size:22px;font-weight:900;color:var(--lav)}
-input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:999px;background:linear-gradient(90deg,#ff8dbb,var(--lav));outline-offset:8px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .tmarks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-weight:700;padding:6px 54px 0}
 #go{width:100%;margin-top:20px;min-height:60px;border-radius:999px;font-size:20px;font-weight:900;color:#fff;
 background:linear-gradient(135deg,#ff8dbb,var(--lav));box-shadow:0 12px 26px rgba(155,123,255,.45),inset 0 2px 0 rgba(255,255,255,.45)}
@@ -176,7 +197,7 @@ background:linear-gradient(135deg,#ff8dbb,var(--lav));box-shadow:0 12px 26px rgb
 .chip.g{background:radial-gradient(circle at 32% 28%,#fff,#aef0cf 55%,var(--ok))}
 .chip.h{background:radial-gradient(circle at 32% 28%,#fff,#ffc2cd 55%,var(--hi))}
 .chip.l{background:radial-gradient(circle at 32% 28%,#fff,#c2d7ff 55%,var(--lo))}
-.chip.g,.chip.h,.chip.l{color:#2a2140}.chip.g small,.chip.h small,.chip.l small{color:#2a2140}
+.chip.g,.chip.h,.chip.l,.chip.g small,.chip.h small,.chip.l small{color:#2a2140}
 .chip.x{opacity:.45}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);font-weight:700;padding:0 18px 16px}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--k)}
@@ -233,6 +254,8 @@ const m2f=m=>A4()*2**((m-69)/12);
 const f2m=f=>69+12*Math.log2(f/A4());
 const sci=m=>L[((m%12)+12)%12]+(Math.floor(m/12)-1);
 const COL={ok:'#2fcf86',hi:'#ff5c7a',lo:'#4f8dff'};
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 
 let ctx=null,an=null,buf=null,stream=null,micOn=false,mode='T',wake=null;
 const ensureCtx=()=>{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx};
@@ -241,12 +264,25 @@ const ensureCtx=()=>{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioCon
 const PRE=[440,442,443,444];
 $('apre').innerHTML=PRE.map(p=>`<button data-p="${p}">${p}</button>`).join('');
 const paintA=()=>[...$('apre').children].forEach(b=>b.classList.toggle('sel',+b.dataset.p===A4()));
-const setA=v=>{$('a4').value=Math.max(430,Math.min(450,Math.round(v)));paintA();try{localStorage.setItem('vA4',$('a4').value)}catch(e){}};
+const setA=v=>{$('a4').value=Math.max(430,Math.min(450,Math.round(v)));paintA();store('vA4',$('a4').value)};
 $('apre').onclick=e=>{const b=e.target.closest('button');if(b)setA(+b.dataset.p)};
 $('am').onclick=()=>setA(A4()-1);$('ap').onclick=()=>setA(A4()+1);
 $('a4').addEventListener('change',()=>setA(+$('a4').value||442));
-try{const s=localStorage.getItem('vA4');if(s)$('a4').value=s}catch(e){}
+{const s=load('vA4');if(s)$('a4').value=s}
 paintA();
+
+/* ---------- mic sensitivity ---------- */
+// level shown on a log scale: 1e-4 (silence) .. 0.3 (loud)
+const lpos=r=>Math.max(0,Math.min(1,(Math.log10(Math.max(r,1e-4))+4)/3.5));
+// sensitivity 1..10 -> loudness threshold 0.03 .. 0.0004
+const thr=()=>0.03*Math.pow(0.0004/0.03,(+$('sens').value-1)/9);
+const holdS=()=>+$('hold').value;
+const paintSens=()=>{$('sensv').textContent=$('sens').value;$('lthr').style.left=(lpos(thr())*100)+'%'};
+{const s=load('vSens');if(s)$('sens').value=s;const h=load('vHold');if(h&&[...$('hold').options].some(o=>o.value===h))$('hold').value=h}
+$('sens').addEventListener('input',()=>{paintSens();store('vSens',$('sens').value)});
+$('hold').addEventListener('change',()=>store('vHold',$('hold').value));
+paintSens();
+let level=0;
 
 /* ---------- strings ---------- */
 const STR=[{n:'G',m:55,c:'#ffc6dc'},{n:'D',m:62,c:'#d6c8ff'},{n:'A',m:69,c:'#bfe6ff'},{n:'E',m:76,c:'#c4f2dc'}];
@@ -268,25 +304,25 @@ async function startMic(){
     stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   }catch(e){$('verdict').textContent='マイクが使えません';$('cents').textContent='ブラウザでマイクを許可してください';return false}
   const src=c.createMediaStreamSource(stream);
-  an=c.createAnalyser();an.fftSize=2048;buf=new Float32Array(an.fftSize);src.connect(an);
+  an=c.createAnalyser();an.fftSize=4096;buf=new Float32Array(an.fftSize);src.connect(an);
   micOn=true;$('mic').classList.add('on');
   try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
   return true;
 }
-function stopMic(){stream?.getTracks().forEach(t=>t.stop());micOn=false;an=null;$('mic').classList.remove('on');wake?.release?.();show(null)}
+function stopMic(){stream?.getTracks().forEach(t=>t.stop());micOn=false;an=null;level=0;held=null;$('mic').classList.remove('on');wake?.release?.();show(null)}
 $('mic').onclick=()=>micOn?stopMic():startMic();
 
 /* ---------- pitch (YIN) ---------- */
 let D=null;
 function yin(x,sr){
-  const W=x.length>>1,minT=Math.floor(sr/2800),maxT=Math.min(W-1,Math.floor(sr/170));
+  const W=Math.min(x.length>>1,Math.ceil(sr/40)),minT=Math.floor(sr/2800),maxT=Math.min(x.length-W-1,Math.floor(sr/110));
   if(!D||D.length<maxT+1)D=new Float32Array(maxT+1);
   for(let t=1;t<=maxT;t++){let s=0;for(let i=0;i<W;i++){const d=x[i]-x[i+t];s+=d*d}D[t]=s}
   let run=0;D[0]=1;
   for(let t=1;t<=maxT;t++){run+=D[t];D[t]=run?D[t]*t/run:1}
   let tau=-1;
-  for(let t=minT;t<=maxT;t++){if(D[t]<0.12){while(t+1<=maxT&&D[t+1]<D[t])t++;tau=t;break}}
-  if(tau<0){let b=minT;for(let t=minT;t<=maxT;t++)if(D[t]<D[b])b=t;if(D[b]<0.25)tau=b;else return 0}
+  for(let t=minT;t<=maxT;t++){if(D[t]<0.15){while(t+1<=maxT&&D[t+1]<D[t])t++;tau=t;break}}
+  if(tau<0){let b=minT;for(let t=minT;t<=maxT;t++)if(D[t]<D[b])b=t;if(D[b]<0.35)tau=b;else return 0}
   let tt=tau;if(tau>1&&tau<maxT){const a=D[tau-1],b=D[tau],c=D[tau+1],dn=a+c-2*b;if(dn)tt=tau+(a-c)/(2*dn)}
   return sr/tt;
 }
@@ -296,10 +332,11 @@ function detect(){
   if(!an)return 0;
   an.getFloatTimeDomainData(buf);
   let r=0;for(let i=0;i<buf.length;i++)r+=buf[i]*buf[i];r=Math.sqrt(r/buf.length);
-  if(r<0.008){hist.length=0;return 0}
+  level=r;
+  if(r<thr()){hist.length=0;return 0}
   if(ctx.currentTime-lastClick<0.06&&ctx.currentTime>=lastClick)return 0;
   const f=yin(buf,ctx.sampleRate);
-  if(!f||f<170||f>2800){hist.length=0;return 0}
+  if(!f||f<110||f>2800)return 0;
   if(hist.length&&Math.abs(12*Math.log2(f/hist[hist.length-1]))>0.7)hist.length=0;
   hist.push(f);if(hist.length>5)hist.shift();
   const s=[...hist].sort((a,b)=>a-b);return s[s.length>>1];
@@ -307,8 +344,10 @@ function detect(){
 
 /* ---------- display ---------- */
 const trail=[];
-function show(st){
+let held=null;
+function show(st,isHeld){
   const m=$('meter'),nd=$('needle');
+  m.classList.toggle('held',!!isHeld);
   if(!st){m.style.setProperty('--c','var(--mute)');nd.style.opacity=.35;nd.style.left='50%';nd.classList.remove('good');
     $('note').innerHTML='♪';$('verdict').textContent=micOn?'弾いてみて':'マイクをONに';$('cents').textContent='';return}
   const c=Math.max(-60,Math.min(60,st.c)),a=Math.abs(st.c);
@@ -319,8 +358,8 @@ function show(st){
   else if(st.c>0){col='var(--hi)';txt=a>25?'高すぎ ▼ 下げて':'ちょっと高い ▼'}
   else{col='var(--lo)';txt=a>25?'低すぎ ▲ 上げて':'ちょっと低い ▲'}
   m.style.setProperty('--c',col);
-  nd.style.opacity=1;nd.style.left=(50+Math.max(-46,Math.min(46,c*0.92)))+'%';
-  nd.classList.toggle('good',!st.wrong&&a<=5);
+  nd.style.opacity='';nd.style.left=(50+Math.max(-46,Math.min(46,c*0.92)))+'%';
+  nd.classList.toggle('good',!isHeld&&!st.wrong&&a<=5);
   $('note').innerHTML=`${st.name}<small>${jpName(st.name)}</small>`;
   $('verdict').textContent=txt;
   $('cents').textContent=st.wrong?'':(st.c>0?'+':'')+Math.round(st.c)+' セント';
@@ -440,11 +479,13 @@ function loop(){
     if(t<run.t0+run.ci){$('status').textContent='カウント中… '+(Math.floor((t-run.t0)/run.beat)+1)}
     else if(t>=run.end){stop(true)}
     else{const i=Math.floor((t-run.t0-run.ci)/run.dur);
-      if(i!==run.cur){run.cur=i;grade(false);const el=$('c'+i);
+      if(i!==run.cur){run.cur=i;held=null;grade(false);const el=$('c'+i);
         if(el){el.classList.add('cur');const st=$('strip');st.scrollLeft=el.offsetLeft-st.clientWidth/2+el.clientWidth/2}
         $('status').textContent=`${i+1} / ${slots.length}`}}
   }
   const f=micOn?detect():0;
+  if(micOn){$('lfill').style.width=(lpos(level)*100)+'%';$('lfill').classList.toggle('on',level>=thr())}
+  else $('lfill').style.width='0';
   let st=null;
   if(f){
     const mm=f2m(f),nr=Math.round(mm);
@@ -463,9 +504,12 @@ function loop(){
       st={name:sci(nr),c:(mm-nr)*100};
       if(!run)$('target').textContent=`今 ${f.toFixed(1)}Hz ・ いちばん近い音との差`;
     }
-  }else if(!run)$('target').textContent='';
-  show(st);
-  trail.push({t:performance.now(),c:st&&!st.wrong?st.c:null});
+  }
+  const now=performance.now();
+  if(st){held={st,t:now};show(st,false)}
+  else if(held&&now-held.t<holdS()*1000)show(held.st,true);
+  else{held=null;if(!run)$('target').textContent='';show(null)}
+  trail.push({t:now,c:st&&!st.wrong?st.c:null});
   drawTrail();
 }
 requestAnimationFrame(loop);
